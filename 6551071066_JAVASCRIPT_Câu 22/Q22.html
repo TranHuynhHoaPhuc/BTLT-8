@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Đăng ký CV</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+    body {
+        background-color: #acaeff;
+
+    }
+    h2 {
+        text-align: center;
+    }
+    table {
+        border-collapse: collapse;
+        margin: 20px auto;
+        width: 80%;
+        background: #fff;
+    }
+    td, th {
+        border: 1px solid #333;
+        padding: 8px;
+        vertical-align: top;
+    }
+    th {
+        text-align: left;
+        width: 150px;
+    }
+    input[type="text"], input[type="email"], input[type="file"] {
+        width: 90%;
+        padding: 5px;
+    }
+    input[type="range"] {
+        width: 150px;
+    }
+    .btn {
+        background: #666;
+        color: white;
+        padding: 6px 12px;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+    .btn:hover {
+        background: #444;
+    }
+    .skill {
+        margin-bottom: 8px;
+    }
+    #cvOutput {
+        display: none;
+        background: #fff;
+        padding: 20px;
+        margin: 20px auto;
+        width: 80%;
+        border-radius: 8px;
+    }
+</style>
+</head>
+<body>
+
+<h2>Đăng ký CV</h2>
+<form id="cvForm">
+<table>
+    <tr>
+        <th>Họ và tên</th>
+        <td><input type="text" id="name" placeholder="Nguyễn Văn C"></td>
+    </tr>
+    <tr>
+        <th>Địa chỉ</th>
+        <td><input type="text" id="address" placeholder="TP.HCM"></td>
+    </tr>
+    <tr>
+        <th>Điện thoại</th>
+        <td><input type="text" id="phone" placeholder="0900000000"></td>
+    </tr>
+    <tr>
+        <th>Email</th>
+        <td><input type="email" id="email" placeholder="ex@mail.com"></td>
+    </tr>
+    <tr>
+        <th>Nghề nghiệp</th>
+        <td><input type="text" id="job" placeholder="Designer"></td>
+    </tr>
+    <tr>
+        <th>Ảnh đại diện</th>
+        <td><input type="file" id="avatar"></td>
+    </tr>
+    <tr>
+        <th>Kỹ năng</th>
+        <td id="skillsContainer">
+            <div class="skill">
+                <label>Tên kỹ năng:</label>
+                <input type="text" class="skillName" placeholder="Node JS"><br>
+                <label>Mức độ:</label>
+                <input type="range" class="skillLevel" min="0" max="100" step="10" value="50">
+            </div>
+            <a href="#" id="addSkill">Thêm</a>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2" style="text-align:center">
+            <button type="button" id="submitBtn" class="btn">Đăng ký</button>
+        </td>
+    </tr>
+</table>
+</form>
+
+<div id="cvOutput">
+    <h2>THÔNG TIN CV</h2>
+    <p><b>Họ và tên:</b> <span id="outName"></span></p>
+    <p><b>Địa chỉ:</b> <span id="outAddress"></span></p>
+    <p><b>Điện thoại:</b> <span id="outPhone"></span></p>
+    <p><b>Email:</b> <span id="outEmail"></span></p>
+    <p><b>Nghề nghiệp:</b> <span id="outJob"></span></p>
+    <h3>KỸ NĂNG</h3>
+    <ul id="outSkills"></ul>
+</div>
+
+<script>
+$(document).ready(function(){
+
+    $("#addSkill").click(function(e){
+        e.preventDefault();
+        $("#skillsContainer").prepend(`
+            <div class="skill">
+                <label>Tên kỹ năng:</label>
+                <input type="text" class="skillName" placeholder="Nhập kỹ năng"><br>
+                <label>Mức độ:</label>
+                <input type="range" class="skillLevel" min="0" max="100" step="10" value="50">
+            </div>
+        `);
+    });
+
+    $("#submitBtn").click(function(){
+        $("#cvForm").hide();
+        $("#cvOutput").show();
+
+        $("#outName").text($("#name").val());
+        $("#outAddress").text($("#address").val());
+        $("#outPhone").text($("#phone").val());
+        $("#outEmail").text($("#email").val());
+        $("#outJob").text($("#job").val());
+
+        // Hiển thị kỹ năng
+        $("#outSkills").empty();
+        $(".skill").each(function(){
+            var name = $(this).find(".skillName").val();
+            var level = $(this).find(".skillLevel").val();
+            if(name.trim() !== ""){
+                $("#outSkills").append(`<li>${name} — Mức độ: ${level}%</li>`);
+            }
+        });
+    });
+});
+</script>
+</body>
+</html>

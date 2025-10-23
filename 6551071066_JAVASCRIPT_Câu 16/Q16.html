@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Quản lý thông tin user</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+
+    .container {
+      border: 1px solid #ccc;
+      padding: 20px;
+      width: 90%;
+      margin: auto;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    input {
+      padding: 5px;
+      margin-right: 8px;
+      width: 180px;
+    }
+
+    button {
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #f9f9f9;
+    }
+
+    #message {
+      color: red;
+      margin-top: 8px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Quản lý thông tin user</h2>
+
+    <div class="form">
+      <input type="text" id="name" placeholder="Name">
+      <input type="text" id="email" placeholder="Email Address">
+      <input type="date" id="birthdate" placeholder="Birthdate">
+      <button id="addRow">Add Row</button>
+      <div id="message"></div>
+    </div>
+
+    <table id="userTable">
+
+        <tr>
+          <th>Select</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Birthdate</th>
+        </tr>
+
+
+    </table>
+
+    <button id="deleteRow">Delete Row</button>
+  </div>
+
+  <script>
+    $(document).ready(function () {
+
+      $("#addRow").click(function () {
+        var name = $("#name").val().trim();
+        var email = $("#email").val().trim();
+        var birthdate = $("#birthdate").val().trim();
+        var message = $("#message");
+
+        if (!name || !email || !birthdate) {
+          message.text("Vui lòng nhập đầy đủ thông tin!");
+          return;
+        }
+
+        var emailRegex = /^[\w.-]+@[\w.-]+\.[a-zA-Z]{2,}$/;
+        if (!emailRegex.test(email)) {
+          message.text("Email không hợp lệ!");
+          return;
+        }
+
+        var newRow = `
+          <tr>
+            <td><input type="checkbox" class="rowSelect"></td>
+            <td>${name}</td>
+            <td>${email}</td>
+            <td>${birthdate}</td>
+          </tr>
+        `;
+
+        $("#userTable tbody").append(newRow);
+        message.text("");
+
+        $("#name, #email, #birthdate").val("");
+      });
+
+      $("#deleteRow").click(function () {
+        $("#userTable tbody input.rowSelect:checked").each(function () {
+          $(this).closest("tr").remove();
+        });
+      });
+    });
+  </script>
+</body>
+</html>

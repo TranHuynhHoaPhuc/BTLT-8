@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>WORK TO-DOS</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+    body {
+        background-color: #0093b8;
+        text-align: center;
+        padding: 50px;
+        color: white;
+    }
+    h1 {
+        font-size: 36px;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+    }
+    p {
+        font-size: 14px;
+        margin: 4px 0;
+    }
+    #todoInput {
+        width: 60%;
+        padding: 12px;
+        border: none;
+        border-radius: 5px 0 0 5px;
+        outline: none;
+    }
+    #addBtn {
+        padding: 12px 15px;
+        background-color: #007e9a;
+        color: white;
+        border: none;
+        border-radius: 0 5px 5px 0;
+        cursor: pointer;
+    }
+    ul {
+        list-style-type: none;
+        padding: 0;
+        margin-top: 20px;
+        display: inline-block;
+        width: 65%;
+    }
+    li {
+        background-color: #5bc0de;
+        color: white;
+        padding: 15px;
+        margin-top: 10px;
+        border-radius: 5px;
+        text-align: left;
+        position: relative;
+        transition: background-color 0.3s;
+        font-weight: bold;
+    }
+    li.completed {
+        background-color: #4caf50;
+        text-decoration: line-through;
+    }
+    .delete {
+        position: absolute;
+        right: 15px;
+        top: 13px;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+    <h1>WORK TO-DOS</h1>
+    <p><b>Enter text</b> into the input field to add items to your list.</p>
+    <p>Click the item to mark it as complete.</p>
+    <p>Click the "X" to remove the item from your list.</p>
+
+    <div>
+        <input type="text" id="todoInput" placeholder="New item...">
+        <button id="addBtn">🖊</button>
+    </div>
+
+    <ul id="todoList">
+        <li>Làm Bài Tập Làm Thêm <button class="delete">X</button></li>
+        <li>Học Lập Trình Web <button class="delete">X</button></li>
+    </ul>
+
+<script>
+$(document).ready(function(){
+    $("#addBtn").click(function(){
+        const text = $("#todoInput").val().trim();
+        if(text !== ""){
+            $("#todoList").append(`<li>${text} <button class="delete">X</button></li>`);
+            $("#todoInput").val("");
+        }
+    });
+
+    $(document).on("click", "#todoList li", function(e){
+        if(!$(e.target).hasClass("delete")) {
+            $(this).toggleClass("completed");
+        }
+    });
+
+    $(document).on("click", ".delete", function(){
+        $(this).parent().fadeOut(300, function(){ $(this).remove(); });
+    });
+});
+</script>
+</body>
+</html>
